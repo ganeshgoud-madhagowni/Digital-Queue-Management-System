@@ -1,0 +1,328 @@
+/* =========================================================
+   DQMS — Global Design System
+   Font: Poppins | Primary: #2563EB | Light gray background
+   ========================================================= */
+
+:root {
+  --primary: #2563EB;
+  --primary-dark: #1E40AF;
+  --primary-light: #EFF6FF;
+  --bg-light: #F3F4F6;
+  --white: #FFFFFF;
+  --text-dark: #1F2937;
+  --text-muted: #6B7280;
+  --border-color: #E5E7EB;
+  --success: #16A34A;
+  --warning: #D97706;
+  --danger: #DC2626;
+  --radius: 12px;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.10);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+}
+
+a { text-decoration: none; }
+
+/* ---------- Navbar ---------- */
+.navbar-dqms {
+  background-color: var(--white);
+  box-shadow: var(--shadow);
+  padding: 0.9rem 0;
+}
+
+.navbar-dqms .navbar-brand {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.4rem;
+}
+
+.navbar-dqms .nav-link {
+  color: var(--text-dark);
+  font-weight: 500;
+  margin: 0 0.4rem;
+}
+
+.navbar-dqms .nav-link.active,
+.navbar-dqms .nav-link:hover {
+  color: var(--primary);
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary-dqms {
+  background-color: var(--primary);
+  border: none;
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: 0.6rem 1.4rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.btn-primary-dqms:hover {
+  background-color: var(--primary-dark);
+  color: var(--white);
+}
+
+.btn-outline-dqms {
+  border: 1.5px solid var(--primary);
+  color: var(--primary);
+  border-radius: var(--radius);
+  padding: 0.55rem 1.35rem;
+  font-weight: 500;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.btn-outline-dqms:hover {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+/* ---------- Cards ---------- */
+.card-dqms {
+  background-color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.card-dqms:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* ---------- Hero ---------- */
+.hero-section {
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--white) 100%);
+  padding: 5rem 0 4rem;
+}
+
+.hero-section h1 {
+  font-size: 2.6rem;
+  color: var(--text-dark);
+}
+
+.hero-section .highlight {
+  color: var(--primary);
+}
+
+/* ---------- Feature Icons ---------- */
+.feature-icon-box {
+  width: 56px;
+  height: 56px;
+  background-color: var(--primary-light);
+  color: var(--primary);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* ---------- Forms ---------- */
+.form-dqms {
+  background-color: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2.2rem;
+}
+
+.form-dqms .form-control,
+.form-dqms .form-select {
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border-color);
+}
+
+.form-dqms .form-control:focus,
+.form-dqms .form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+
+.form-dqms label {
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+/* ---------- Badges ---------- */
+.badge-waiting { background-color: #FEF3C7; color: #92400E; }
+.badge-serving { background-color: #DBEAFE; color: #1E40AF; }
+.badge-completed { background-color: #DCFCE7; color: #166534; }
+.badge-skipped { background-color: #FEE2E2; color: #991B1B; }
+.badge-cancelled { background-color: #F3F4F6; color: #4B5563; }
+
+.badge-status {
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-weight: 500;
+  font-size: 0.8rem;
+}
+
+/* ---------- Token Card ---------- */
+.token-card {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  text-align: center;
+}
+
+.token-card .token-number {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* ---------- Admin Sidebar ---------- */
+.admin-sidebar {
+  background-color: var(--white);
+  min-height: 100vh;
+  box-shadow: var(--shadow);
+  padding: 1.5rem 1rem;
+}
+
+.admin-sidebar .nav-link {
+  color: var(--text-dark);
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+}
+
+.admin-sidebar .nav-link i { margin-right: 0.6rem; }
+
+.admin-sidebar .nav-link.active,
+.admin-sidebar .nav-link:hover {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+/* ---------- Dashboard Stat Cards ---------- */
+.stat-card {
+  background-color: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.stat-card .stat-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: var(--white);
+}
+
+.stat-card .stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.stat-card .stat-label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- Table ---------- */
+.table-dqms {
+  background-color: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.table-dqms thead {
+  background-color: var(--primary-light);
+}
+
+.table-dqms thead th {
+  color: var(--primary-dark);
+  font-weight: 600;
+  border: none;
+}
+
+.table-dqms td, .table-dqms th {
+  vertical-align: middle;
+  padding: 0.9rem;
+}
+
+/* ---------- Footer ---------- */
+.footer-dqms {
+  background-color: var(--white);
+  border-top: 1px solid var(--border-color);
+  padding: 2.5rem 0 1.5rem;
+  margin-top: 3rem;
+}
+
+.footer-dqms h6 {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ---------- Loading Spinner ---------- */
+.spinner-dqms {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 0;
+}
+
+/* ---------- Empty State ---------- */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-muted);
+}
+
+.empty-state i {
+  font-size: 2.8rem;
+  color: var(--border-color);
+  margin-bottom: 1rem;
+  display: block;
+}
+
+/* ---------- Utility ---------- */
+.section-title {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+}
+
+@media (max-width: 768px) {
+  .hero-section h1 { font-size: 1.9rem; }
+  .token-card .token-number { font-size: 2.2rem; }
+}

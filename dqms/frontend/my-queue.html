@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Queue — DQMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dqms sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-people-fill"></i> DQMS</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="organizations.html">Organizations</a></li>
+        <li class="nav-item dropdown" id="authLinks">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+            <i class="bi bi-person-circle"></i> <span id="navbarUserName"></span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item active" href="my-queue.html">My Queue</a></li>
+            <li><a class="dropdown-item" href="queue-history.html">Queue History</a></li>
+            <li><a class="dropdown-item" href="profile.html">Profile</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="#" onclick="logout()">Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container py-5">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="section-title mb-1">My Queue</h2>
+      <p class="text-muted mb-0">Track your live position and estimated wait time</p>
+    </div>
+    <button class="btn btn-outline-dqms" id="refreshBtn"><i class="bi bi-arrow-clockwise me-1"></i> Refresh</button>
+  </div>
+
+  <div id="loadingSpinner" class="spinner-dqms">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+
+  <div id="emptyState" class="empty-state d-none">
+    <i class="bi bi-ticket-perforated"></i>
+    <h5>You haven't joined any queue yet</h5>
+    <p class="mb-3">Browse organizations and join a queue to get a token.</p>
+    <a href="organizations.html" class="btn btn-primary-dqms">Browse Organizations</a>
+  </div>
+
+  <div id="queueCardsContainer"></div>
+
+</div>
+
+<div class="modal fade" id="cancelModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius: var(--radius);">
+      <div class="modal-header">
+        <h5 class="modal-title">Cancel Queue</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        Are you sure you want to cancel this queue token? This cannot be undone.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-dqms" data-bs-dismiss="modal">Keep Queue</button>
+        <button type="button" class="btn btn-danger" id="confirmCancelBtn">Yes, Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer-dqms">
+  <div class="container text-center">
+    <p class="text-muted small mb-0">&copy; 2026 DQMS. B.Tech Minor Project.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/queue.js"></script>
+</body>
+</html>

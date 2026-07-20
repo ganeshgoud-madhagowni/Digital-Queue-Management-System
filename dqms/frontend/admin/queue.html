@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Queue Management — DQMS Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<div class="container-fluid">
+  <div class="row">
+
+    <aside class="col-lg-2 admin-sidebar d-none d-lg-block">
+      <a href="dashboard.html" class="navbar-brand d-block mb-4" style="color:var(--primary);">
+        <i class="bi bi-shield-lock-fill"></i> DQMS Admin
+      </a>
+      <nav class="nav flex-column">
+        <a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2"></i>Dashboard</a>
+        <a class="nav-link" href="organizations.html"><i class="bi bi-buildings"></i>Organizations</a>
+        <a class="nav-link" href="services.html"><i class="bi bi-clipboard-check"></i>Services</a>
+        <a class="nav-link active" href="queue.html"><i class="bi bi-people"></i>Queue Management</a>
+        <hr>
+        <a class="nav-link text-danger" href="#" onclick="logout('login.html')"><i class="bi bi-box-arrow-right"></i>Logout</a>
+      </nav>
+    </aside>
+
+    <nav class="navbar navbar-dqms d-lg-none">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="dashboard.html"><i class="bi bi-shield-lock-fill"></i> DQMS Admin</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mobileAdminMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+    </nav>
+    <div class="collapse d-lg-none" id="mobileAdminMenu">
+      <nav class="nav flex-column p-3 bg-white">
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="organizations.html">Organizations</a>
+        <a class="nav-link" href="services.html">Services</a>
+        <a class="nav-link" href="queue.html">Queue Management</a>
+        <a class="nav-link text-danger" href="#" onclick="logout('login.html')">Logout</a>
+      </nav>
+    </div>
+
+    <main class="col-lg-10 py-4 px-4">
+      <div class="mb-4">
+        <h2 class="section-title mb-1">Queue Management</h2>
+        <p class="text-muted mb-0">Manage today's queue in real time</p>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <label class="form-label fw-500">Organization</label>
+          <select class="form-select" id="orgSelect"></select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-500">Service</label>
+          <select class="form-select" id="serviceSelect"></select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-500">Search by Token Number</label>
+          <div class="input-group">
+            <input type="number" class="form-control" id="tokenSearchInput" placeholder="e.g. 3">
+            <button class="btn btn-outline-dqms" id="tokenSearchBtn"><i class="bi bi-search"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon" style="background-color:#D97706;"><i class="bi bi-hourglass-split"></i></div>
+            <div><div class="stat-value" id="statWaiting">0</div><div class="stat-label">Waiting</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon" style="background-color:#16A34A;"><i class="bi bi-check-circle-fill"></i></div>
+            <div><div class="stat-value" id="statCompleted">0</div><div class="stat-label">Completed Today</div></div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon" style="background-color:#DC2626;"><i class="bi bi-skip-forward-fill"></i></div>
+            <div><div class="stat-value" id="statSkipped">0</div><div class="stat-label">Skipped</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-dqms mb-4">
+        <div class="row align-items-center g-3">
+          <div class="col-md-6">
+            <div class="text-muted small">Currently Serving</div>
+            <div class="fs-2 fw-bold text-primary" id="nowServingToken">—</div>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <button class="btn btn-primary-dqms" id="callNextBtn"><i class="bi bi-arrow-right-circle me-1"></i> Call Next Token</button>
+            <button class="btn btn-outline-dqms" id="skipCurrentBtn"><i class="bi bi-skip-forward me-1"></i> Skip</button>
+            <button class="btn btn-outline-dqms" id="completeCurrentBtn"><i class="bi bi-check-circle me-1"></i> Complete</button>
+          </div>
+        </div>
+      </div>
+
+      <h5 class="mb-3">Today's Queue</h5>
+      <div id="loadingSpinner" class="spinner-dqms">
+        <div class="spinner-border text-primary" role="status"></div>
+      </div>
+      <div id="emptyState" class="empty-state d-none">
+        <i class="bi bi-inbox"></i>
+        <h5>No queue entries yet</h5>
+        <p class="mb-0">Waiting tokens for this service will appear here.</p>
+      </div>
+      <div class="table-responsive d-none" id="tableWrapper">
+        <table class="table table-dqms mb-0">
+          <thead>
+            <tr>
+              <th>Token</th>
+              <th>User Name</th>
+              <th>Phone</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="queueTableBody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/admin/queue.js"></script>
+</body>
+</html>
